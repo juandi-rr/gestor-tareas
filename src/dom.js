@@ -40,4 +40,8 @@ export function render() {
   const pendientes = contarPendientes(estado.tareas);
   const completadas = contarCompletadas(estado.tareas);
   document.querySelector("#resumen").textContent = `${completadas} completadas, ${pendientes} pendientes`;
+
+  // desactivar botón limpiar
+  const btnLimpiar = document.querySelector("#btn-limpiar");
+  btnLimpiar.disabled = completadas === 0;
 }

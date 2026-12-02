@@ -8,14 +8,19 @@
   </head>
   <body>
     <div id="app">
-      <h1></h1>
-      <button id="btn-tema" type="button">🌙 Modo oscuro</button>
+      <header>
+        <h1></h1>
+        <button id="btn-tema" type="button">🌙 Modo oscuro</button>
+      </header>
       <p id="resumen"></p>
 
       <form id="form-tarea">
+        <p id="error-form"></p>
         <input type="text" id="input-tarea" placeholder="¿Qué necesitas hacer?" autocomplete="off">
         <button type="submit">Añadir</button>
       </form>
+
+      <button id="btn-limpiar" type="button">🧹 Borrar completadas</button>
 
       <ul id="lista">
         <li class="demo">Uno</li>
@@ -23,7 +28,6 @@
         <li class="demo">Tres</li>
       </ul>
     </div>
-    <div id="resumen"></div>
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>

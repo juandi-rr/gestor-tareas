@@ -1,5 +1,5 @@
 import "./style.css";
-import { agregarTarea, toggleTarea, borrarTarea } from "./tareas.js";
+import { agregarTarea, toggleTarea, borrarTarea, borrarCompletadas } from "./tareas.js";
 import { render } from "./dom.js";
 import { estado } from "./estado";
 
@@ -12,12 +12,18 @@ titulo.classList.add("titulo");
 
 render();
 
+function cambiarTema(){
+  const btnTema = document.querySelector("#btn-tema");
+  document.body.classList.toggle("oscuro");
+  btnTema.textContent = (document.body.classList.contains("oscuro")? "☀️ Modo claro" : "🌙 Modo oscuro");
+}
+
 const btnTema = document.querySelector("#btn-tema");
 
-btnTema.addEventListener("click", (e) => {
-  console.log("Tipo de evento:", e.type);   // "click"
-  console.log("Elemento pulsado:", e.target); // el <button>
-  document.body.classList.toggle("oscuro");
+btnTema.addEventListener("click", (e) => cambiarTema());
+
+addEventListener("keydown", (e) => {
+  if(e.code == 'Escape' && document.body.classList.contains("oscuro")) cambiarTema(); 
 });
 
 const form = document.querySelector("#form-tarea");
@@ -27,14 +33,26 @@ const inputTarea = document.querySelector("#input-tarea");
 form.addEventListener("submit", (e) => { // el submit es un evento especifico para los formularios, no es un click
   e.preventDefault(); // detener la recarga automática
 
+  const errorForm = document.querySelector("#error-form");
+  inputTarea.focus();
+
   const texto = inputTarea.value.trim();
-  if(!texto) return; // si está vacío, ignoramos y salimos
+  if(!texto){
+    errorForm.textContent = "Escribe una tarea antes de añadir";
+    return;
+  }
+  
+  // comprobar si la tarea ya existe
+  const tareasPrevias = estado.tareas.map(t => t.texto.toLowerCase());
+  if(tareasPrevias.includes(texto.toLowerCase())) {
+    errorForm.textContent = "Esa tarea ya está en la lista.";
+    return;
+  }
 
   estado.tareas = agregarTarea(estado.tareas, texto);
 
   inputTarea.value = "";
-  inputTarea.focus();
-
+  errorForm.textContent = "";
   render(); // mostrar tarea nueva
 });
 
@@ -57,4 +75,11 @@ lista.addEventListener("click", (e) => {
     estado.tareas = borrarTarea(estado.tareas, id);
     render();
   }
+});
+
+const btnLimpiar = document.querySelector("#btn-limpiar");
+
+btnLimpiar.addEventListener("click", (e) => {
+  estado.tareas = borrarCompletadas(estado.tareas);
+  render();
 });

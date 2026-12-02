@@ -9,6 +9,8 @@
  * @typedef {Object} Estado
  * @property {Tarea[]} tareas
  * @property {"todas" | "pendientes" | "completadas"} filtro
+ * @property {string} busqueda
+ * @property {boolean} pendientesPrimero
  */
 
 /** @type {Estado} */
@@ -21,4 +23,6 @@ export const estado = {
     { id: 4, texto: "Programar el resto", completada: false }
   ],
   filtro: "todas",
+  busqueda: "",
+  pendientesPrimero: false
 };
